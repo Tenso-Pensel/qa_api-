@@ -7,6 +7,7 @@ import models.lambok.LoginResponseLombokModel;
 import org.junit.jupiter.api.Test;
 
 import static helpers.CustomAliLisener.withCustomTemplates;
+import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -79,7 +80,7 @@ public class RegresInExtendedTest {
                 .log().uri()
                 .log().headers()
                 .log().body()
-                .filter(withCustomTemplates())
+                .filter(new AllureRestAssured())
                 .contentType(JSON)
                 .body(data)
                 .when()
@@ -99,7 +100,9 @@ public class RegresInExtendedTest {
         data.setEmail("eve.holt@reqres.in");
         data.setPassword("cityslicka");
         //
-        LoginResponseLombokModel response = given (loginRequestSpec)
+        LoginResponseLombokModel response =
+                step("Get authorization data", () ->
+                given (loginRequestSpec)
                 .body(data)
                 .when()
                 .post("/login")
@@ -108,9 +111,9 @@ public class RegresInExtendedTest {
                 .log().status()
                 .log().body()
                 .statusCode(200)
-                .extract().as(LoginResponseLombokModel.class);
-
-        assertThat(response.getToken()).isEqualTo("QpwL5tke4Pnpja7X4");
+                .extract().as(LoginResponseLombokModel.class));
+step("Verification authorization responce", () ->
+        assertThat(response.getToken()).isEqualTo("QpwL5tke4Pnpja7X4"));
     }
 }
 

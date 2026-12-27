@@ -1,5 +1,6 @@
 package specs;
 
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.specification.RequestSpecification;
@@ -15,11 +16,11 @@ public class LoginSpecs {
             .log().uri()
             .log().headers()
             .log().body()
-            .filter(withCustomTemplates())
+            .filter(new AllureRestAssured())
             .contentType(JSON)
             .baseUri("https://reqres.in")
             .basePath("/api");
-public static ResponseSpecification loginResponceSpec = new ResponseSpecBuilder()
+    public static ResponseSpecification loginResponceSpec = new ResponseSpecBuilder()
         .log(LogDetail.STATUS)
         .log(LogDetail.BODY)
         .expectStatusCode(200)
